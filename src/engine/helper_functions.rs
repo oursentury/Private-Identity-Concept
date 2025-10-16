@@ -38,7 +38,7 @@ pub const NONCE_LENGTH: usize = 12;
 
 pub enum KeyType {
     RedisCoordinates,
-    KmsCoordinates,
+    EncryptionKey,
 }
 
 /// Generates a strong cryptographic key using Argon2 KDF.
@@ -52,7 +52,7 @@ pub fn generate_key(public_hash: &str, key_type: KeyType) -> Result<[u8; KEY_LEN
     // NOTE: This salt is a secret that should be long and randomly generated once.
     let dotenv_salt = match key_type {
         KeyType::RedisCoordinates => env::var("REDIS_KEY_COORDINATES_SALT")?,
-        KeyType::KmsCoordinates => env::var("KMS_KEY_COORDINATES_SALT")?,
+        KeyType::EncryptionKey => env::var("ENCRYPTION_KEY_SALT")?,
     };
 
     // 2. Decode the inputs from hex (this is where you use your HexDecodeError)
