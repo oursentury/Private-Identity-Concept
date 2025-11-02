@@ -3,7 +3,7 @@
 version = 4
 
 [[package]]
-name = "The-Negative-Engine"
+name = "Universal-Identity-Engine"
 version = "0.1.0"
 dependencies = [
  "aes-gcm",
