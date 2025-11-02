@@ -13,12 +13,6 @@ pub struct EncryptRequest {
     /// The `#[serde(flatten)]` attribute ensures that all fields within the `Profile`
     /// structure are treated as top-level fields in the incoming JSON/API request.
     pub profile: Profile,
-
-    /// The unique coordinates or key required to later access the encryption key from a Key Management System (KMS).
-    ///
-    /// This is provided by the client, though in a real-world scenario, it might be
-    /// derived server-side or handled as a separate, secret key identifier.
-    pub kms_coordinates: String,
 }
 
 /// Data transfer object (DTO) representing the successful response payload from the encryption endpoint.

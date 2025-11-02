@@ -150,7 +150,6 @@ pub async fn create_identity_handler(
             // Use `unwrap_or_default()` as a fallback in case the system clock is set before the epoch.
             .unwrap_or_default()
             .as_secs(),
-        kms_coordinates: payload.kms_coordinates,
     };
 
     // 2. Execute the CPU-intensive encryption logic on a dedicated thread pool.

@@ -79,9 +79,6 @@ pub struct Identity {
     /// A high-precision timestamp indicating when this `Identity` record was created.
     /// Used for age-of-record checks and preventing certain replay/reconstruction attacks.
     pub creation_timestamp: u64,
-    /// A string representing the unique coordinates or key required to retrieve
-    /// the decryption key from the Key Management System (KMS) or a secure store.
-    pub kms_coordinates: String,
 }
 
 /// The result structure returned after a successful encryption process.
